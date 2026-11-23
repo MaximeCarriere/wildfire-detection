@@ -1,6 +1,7 @@
 # Datasets and weights are never committed — data/README.md records how to restore them.
 data/*.zip
 data/dfire/
+data/figlib/
 data/flame/
 data/flame2/
 data/boreal/

@@ -108,3 +108,18 @@ D-Fire is distributed from the authors' repository for research use; cite the 20
 in any publication. Check the repository's LICENSE before republishing images or derived
 weights. Trained weights in this repo are derived works of an AGPL-3.0 codebase
 (Ultralytics); see the licence note in the top-level README.
+
+## HPWREN FIgLib (present on disk, 4.2 GB): real lookout-tower ignitions, XP17
+
+60 sequences of the HPWREN Fire Ignition images Library (UC San Diego,
+<https://hpwren.ucsd.edu/FIgLib/>, provided as-is), one frame a minute from 40 min
+before to 40 min after the first visible plume. Fetched 2026-11-23 from
+`https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/Tar/`.
+
+```
+data/figlib/<date>_<fire>_<camera>/<unix time>_<offset s>.jpg
+```
+
+Restore with `python experiments/xp17_figlib/fetch.py`: it downloads the frozen list in
+`experiments/xp17_figlib/sample.txt`, and handles the newer tarballs that nest the
+sequence under `Data/HPWREN-FIgLib/HPWREN-FIgLib-Data/`.
