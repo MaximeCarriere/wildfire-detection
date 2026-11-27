@@ -146,6 +146,38 @@ At 128 px wide (96 px tall) most folds had no crop free of smoke boxes to test a
 - **The gate recognises a plume down to about half of 640 px; below about 240 px it fails.** On the same camera, that is the difference between a 6×4 tile (above the cliff) and a 1×1 or 3×2 frame (below it). This matches XP17 and XP18b, where 1×1 and 3×2 never left chance.
 - So at 6×4 and 12×8, recognising smoke is not what limits the whole-scene result. What limits it is false positives: a scene has 24–96 tiles of sky, haze and ridge, and one of them is enough.
 
+## XP18d: hard-negative mining against the sky — best so far, still not usable
+
+`hardneg_train.py` starts from the box-trained gate and runs four rounds. Each round scores 48,000 pre-ignition 6×4 and 12×8 tiles from the FIgLib training split, adds the 3,000 that look most like smoke as negatives, and fine-tunes. The round is chosen on the validation fires.
+
+| round | 3,000th hardest sky tile scored | val frame AUC 6×4 | 12×8 |
+|---:|---:|---:|---:|
+| 0 (boxes + random sky) | – | 0.532 | 0.572 |
+| 1 | 0.572 | 0.515 | 0.579 |
+| 2 | 0.146 | 0.546 | 0.602 |
+| 3 (chosen) | 0.048 | 0.576 | 0.580 |
+| 4 | 0.044 | 0.569 | 0.556 |
+
+The mining does what it targets: on the training scenes the sky stops looking like smoke. On the **validation** fires, the best tile of each frame tells the rest of the story:
+
+| frames | best tile > 0.5 | best tile > 0.9 | median best tile |
+|---|---:|---:|---:|
+| smoke-free (−28..0 min) | 38% | 14% | 0.35 |
+| +0..+10 min | 43% | 17% | 0.42 |
+| +10..+20 min | 48% | 18% | 0.47 |
+| +20..+40 min | 52% | 20% | 0.53 |
+
+The gate now responds to smoke as the plume grows, but it still fires on the sky of scenes it has not seen.
+
+**Test fires** (XP17 protocol, float32):
+
+| scale | frame AUC | habituated, 0.97: false-alarm fires | found ≤ 10 min | found ≤ 20 min |
+|---|---:|---:|---:|---:|
+| 6×4 | 0.559 | 3/57 | 3 | 4 |
+| 12×8 | **0.600** | 5/57 | 9 | 13 |
+
+At 12×8 the false-alarm half of the decision rule now holds: 5 of 57 fires (≤ 10%), against 17 for XP18b at the same setting. The detection half does not: 9 of 57 within 10 minutes, where the rule needs 29.
+
 ## Limits
 
 - Two training configurations, not a search. A different loss, a longer schedule, location labels or a larger network might do better.

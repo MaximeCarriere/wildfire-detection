@@ -1,0 +1,55 @@
+{
+ "best_round": 3,
+ "history": [
+  {
+   "round": 0,
+   "negatives": 28464,
+   "val": {
+    "s6": 0.5323472886912612,
+    "s12": 0.5722470512868825
+   }
+  },
+  {
+   "round": 1,
+   "negatives": 31464,
+   "val": {
+    "s6": 0.51493537325244,
+    "s12": 0.5793835022798357
+   }
+  },
+  {
+   "round": 2,
+   "negatives": 34464,
+   "val": {
+    "s6": 0.5461107133436334,
+    "s12": 0.6018834080717489
+   }
+  },
+  {
+   "round": 3,
+   "negatives": 37464,
+   "val": {
+    "s6": 0.5756867769529337,
+    "s12": 0.5796126163469872
+   }
+  },
+  {
+   "round": 4,
+   "negatives": 40464,
+   "val": {
+    "s6": 0.5686249387647435,
+    "s12": 0.5555465953197423
+   }
+  }
+ ],
+ "args": {
+  "voc": "/home/a/xp18/data/aiformankind_v1",
+  "cache": "/home/a/xp18/data/xp18_cache",
+  "init": "/home/a/jetson-fire-watch/weights/gate_96px_w1.0.pt",
+  "rounds": "4",
+  "pool_frames": "400",
+  "keep": "3000",
+  "epochs": "4",
+  "out": "/home/a/xp18/weights/xp18d_hardneg.pt"
+ }
+}
