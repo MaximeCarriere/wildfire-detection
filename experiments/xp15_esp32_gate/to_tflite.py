@@ -55,7 +55,7 @@ def log(m: str) -> None:
     print(f"[{TAG}] {m}", flush=True)
 
 
-def keras_gate(res: int, width: float):
+def keras_gate(res: int, width: float, channels: int = 1):
     """The same graph as ``train_gate.build_model``, in Keras.
 
     Padding is spelled out as explicit ZeroPadding rather than 'same' because
@@ -83,7 +83,7 @@ def keras_gate(res: int, width: float):
         x = L.BatchNormalization(epsilon=1e-5)(x)
         return L.ReLU()(x)
 
-    inp = keras.Input((res, res, 1))
+    inp = keras.Input((res, res, channels))       # 2 for XP18's change plane
     x = conv_bn(inp, w(32), 3, 2)
     x = dw(x, w(32), w(64))
     x = dw(x, w(64), w(128), 2)

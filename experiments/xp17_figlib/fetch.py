@@ -47,27 +47,37 @@ def main() -> None:
     else:
         names = listing()
         sample = sorted(random.Random(a.seed).sample(names, a.n))
-    (OUT / "tgz").mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "sample.txt").write_text("\n".join(sample) + "\n")
     print(f"{len(names)} sequences published; sampling {len(sample)} (seed {a.seed})")
     for i, name in enumerate(sample, 1):
-        if (OUT / name).is_dir() and any((OUT / name).glob("*.jpg")):
-            continue
-        tgz = OUT / "tgz" / f"{name}.tgz"
-        subprocess.run(["curl", "-sSL", "--retry", "3", "-m", "900", "-o", str(tgz),
-                        f"{BASE}/Tar/{name}.tgz"], check=True)
-        with tarfile.open(tgz) as t:
-            t.extractall(OUT, filter="data")
-        tgz.unlink()
-        # tarballs from 2024 on nest the sequence under Data/HPWREN-FIgLib/...
-        for nested in (OUT / "Data").rglob(name):
-            if nested.is_dir():
-                shutil.rmtree(OUT / name, ignore_errors=True)
-                shutil.move(str(nested), OUT / name)
-        shutil.rmtree(OUT / "Data", ignore_errors=True)
-        print(f"[{i}/{len(sample)}] {name}: {len(list((OUT / name).glob('*.jpg')))} frames",
-              flush=True)
+        n = download(name)
+        print(f"[{i}/{len(sample)}] {name}: {n} frames", flush=True)
 
+
+def download(name: str, out: Path = OUT) -> int:
+    """Fetch one sequence into out/<name>/ (skipped if already there); returns its frame count.
+    Extracts into a private temp dir, so several downloads can run at once."""
+    dest = out / name
+    if dest.is_dir() and any(dest.glob("*.jpg")):
+        return len(list(dest.glob("*.jpg")))
+    tmp = out / f".tmp-{name}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    tgz = tmp / f"{name}.tgz"
+    subprocess.run(["curl", "-sSL", "--retry", "3", "-m", "900", "-o", str(tgz),
+                    f"{BASE}/Tar/{name}.tgz"], check=True)
+    with tarfile.open(tgz) as t:
+        t.extractall(tmp, filter="data")
+    tgz.unlink()
+    # tarballs from 2024 on nest the sequence under Data/HPWREN-FIgLib/...
+    src = next((d for d in tmp.rglob(name) if d.is_dir()), None)
+    if src is None:
+        raise RuntimeError(f"{name}: no {name}/ directory in the tarball")
+    shutil.rmtree(dest, ignore_errors=True)
+    shutil.move(str(src), dest)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return len(list(dest.glob("*.jpg")))
 
 if __name__ == "__main__":
     main()

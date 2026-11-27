@@ -112,7 +112,12 @@ def separability(seqs: dict, scale: str) -> dict:
 
 
 def main() -> None:
-    data = json.loads(RAW.read_text())
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", type=Path, default=RAW, help="tile scores (run.py, or XP18's evaluate.py)")
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    data = json.loads(a.raw.read_text())
     seqs = data["sequences"]
     res = {}
     print(f"{len(seqs)} FIgLib sequences, frames from -28 to +40 min, 2 consecutive frames to decide")
@@ -133,7 +138,7 @@ def main() -> None:
     for scale in data["scales"]:
         sep[scale] = separability(seqs, scale)
         print(f"{scale:6s} max tile {sep[scale]['auc_max_tile']:.3f}   novelty {sep[scale]['auc_novelty']:.3f}")
-    OUT.write_text(json.dumps({"made_by": "experiments/xp17_figlib/analyse.py",
+    a.out.write_text(json.dumps({"made_by": "experiments/xp17_figlib/analyse.py", "raw": a.raw.name,
                                "start_offset_s": START, "excluded": data.get("excluded", []),
                                "separability": sep, "results": res}, indent=1))
 
