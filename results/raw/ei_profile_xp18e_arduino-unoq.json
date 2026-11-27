@@ -1,0 +1,121 @@
+{
+ "success": true,
+ "specificDeviceSelected": true,
+ "availableModelTypes": [
+  "int8"
+ ],
+ "model": {
+  "fileName": "model",
+  "profileInfo": {
+   "int8": {
+    "variant": "int8",
+    "device": "arduino-unoq",
+    "tfliteFileSizeBytes": 184816,
+    "isSupportedOnMcu": true,
+    "memory": {
+     "tflite": {
+      "ram": 389886,
+      "rom": 238536,
+      "arenaSize": 389574
+     },
+     "eon": {
+      "ram": 323864,
+      "rom": 192064,
+      "arenaSize": 321440
+     }
+    },
+    "timePerInferenceMs": 21,
+    "customMetrics": [],
+    "hasPerformance": true
+   },
+   "table": {
+    "variant": "int8",
+    "lowEndMcu": {
+     "description": "Estimate for a Cortex-M0+ or similar, running at 40MHz",
+     "timePerInferenceMs": 11209,
+     "memory": {
+      "tflite": {
+       "ram": 389790,
+       "rom": 223432
+      },
+      "eon": {
+       "ram": 323864,
+       "rom": 178864
+      }
+     },
+     "supported": true
+    },
+    "highEndMcu": {
+     "description": "Estimate for a Cortex-M7 or other high-end MCU/DSP, running at 240MHz",
+     "timePerInferenceMs": 254,
+     "memory": {
+      "tflite": {
+       "ram": 389886,
+       "rom": 238536
+      },
+      "eon": {
+       "ram": 323864,
+       "rom": 192064
+      }
+     },
+     "supported": true
+    },
+    "highEndMcuPlusAccelerator": {
+     "description": "Estimate for an MCU plus neural network accelerator",
+     "timePerInferenceMs": 43,
+     "memory": {
+      "tflite": {
+       "ram": 389886,
+       "rom": 238536
+      },
+      "eon": {
+       "ram": 323864,
+       "rom": 192064
+      }
+     },
+     "supported": true
+    },
+    "mpu": {
+     "description": "Estimate for a Cortex-A72, x86 or other mid-range microprocessor running at 1.5GHz",
+     "timePerInferenceMs": 9,
+     "rom": 184816.0,
+     "supported": true
+    },
+    "gpuOrMpuAccelerator": {
+     "description": "Estimate for a GPU or high-end neural network accelerator",
+     "timePerInferenceMs": 2,
+     "rom": 184816.0,
+     "supported": true
+    }
+   }
+  },
+  "inputs": [
+   {
+    "dataType": "int8",
+    "name": "serving_default_keras_tensor:0",
+    "shape": [
+     1,
+     96,
+     96,
+     1
+    ],
+    "quantizationScale": 0.003921568859368563,
+    "quantizationZeroPoint": -128.0
+   }
+  ],
+  "outputs": [
+   {
+    "dataType": "int8",
+    "name": "StatefulPartitionedCall_1:0",
+    "shape": [
+     1,
+     1
+    ],
+    "quantizationScale": 0.065711610019207,
+    "quantizationZeroPoint": 64.0
+   }
+  ],
+  "profileJobFailed": false,
+  "supportsTFLite": false
+ }
+}

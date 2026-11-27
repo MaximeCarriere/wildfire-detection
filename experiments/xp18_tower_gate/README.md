@@ -206,6 +206,29 @@ Its crops from +5 min on become positives. The hardest smoke-free tiles of the s
 
 The frame AUC is up from 0.51 (xp15) through 0.57 (boxes) and 0.60 (hard negatives) to 0.66. At the 10% false-alarm limit the gate now finds 15 of 57 fires within 10 minutes and 27 by +40. The decision rule needs 29 within 10 minutes, so it is still not met.
 
+### XP18e in int8: what the XIAO would run
+
+`export.py` builds the int8 model, calibrating on tiles of 30 training fires, then scores all 59 test fires in int8:
+- **Model:** `weights/xp18e_pseudo_int8.tflite`, 180 KB.
+- **int8 against float on test tiles:** mean |Δ| 0.033.
+
+| precision | frame AUC 12×8 | habituated 0.97: false-alarm fires | found ≤ 10 min | found ≤ 20 min |
+|---|---:|---:|---:|---:|
+| float32 | 0.660 | 5/57 | 15 | 22 |
+| int8 | 0.658 | 6/57 | 13 | 19 |
+
+**Edge Impulse** (bring-your-own-model, project 1176116). Profile results: `results/raw/ei_profile_xp18e_*.json`.
+
+| target | time per 96×96 inference | RAM (EON) | ROM (EON) |
+|---|---:|---:|---:|
+| Edge Impulse `espressif-esp32` | 1,701 ms | 324 KB | 192 KB |
+| Edge Impulse `arduino-unoq` | 21 ms | – | – |
+| XIAO ESP32-S3 with ESP-NN, measured on the board (xp15) | 340 ms | – | – |
+
+- At the board's measured 340 ms, a 12×8 scan (96 tiles) takes about 33 s, which fits a frame a minute.
+- The UNO Q scans a whole frame in about 2 s, so it could also run the gate on a frame from a USB camera.
+- Edge Impulse built an Arduino library from the int8 model (Regression output, which is the logit; image input 0..1). It is not in git: it is regenerated from the `.tflite` with `ei.model.deploy`.
+
 ## Limits
 
 - Two training configurations, not a search. A different loss, a longer schedule, location labels or a larger network might do better.
