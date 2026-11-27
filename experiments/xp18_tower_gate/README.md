@@ -178,6 +178,34 @@ The gate now responds to smoke as the plume grows, but it still fires on the sky
 
 At 12×8 the false-alarm half of the decision rule now holds: 5 of 57 fires (≤ 10%), against 17 for XP18b at the same setting. The detection half does not: 9 of 57 within 10 minutes, where the rule needs 29.
 
+## XP18e: self-labelling on FIgLib — best so far
+
+`pseudo_train.py` lets the XP18d gate find the plume in the 258 training fires and learns from what it finds. A tile becomes a smoke label for its fire if all three hold:
+- **new:** below 0.5 in every smoke-free frame from −28 to −3 min, so it is not a roof or a sky patch that always fires (the node's habituated rule);
+- **confident:** at or above 0.8;
+- **persistent:** above 0.8 in at least 60% of the frames from +10 to +40 min.
+
+Its crops from +5 min on become positives. The hardest smoke-free tiles of the same fires become negatives, and the boxed crops stay in.
+
+| round | fires with a plume tile found | pseudo-positive crops | val frame AUC 6×4 | 12×8 |
+|---:|---:|---:|---:|---:|
+| 0 (XP18d) | – | – | 0.576 | 0.580 |
+| 1 | 34 / 258 | 1,364 | 0.610 | 0.606 |
+| 2 | 50 / 258 | 2,137 | 0.600 | 0.630 |
+| 3 (chosen) | 47 / 258 | 1,982 | 0.616 | 0.638 |
+
+**Are the labels smoke?** The round-1 mosaic (`results/xp18e/pseudo_labels_round1.png`) pairs each chosen tile 5 min before and 20 min after ignition. About 36 of 39 show a plume appearing. The rest are doubtful: one is a tower structure. The gate picks plumes it can already half-see, which biases the labels towards larger plumes.
+
+**Test fires** (XP17 protocol, float32):
+
+| scale | frame AUC | rule, threshold | false-alarm fires | found ≤ 10 min | found ≤ 20 min | found by +40 min |
+|---|---:|---|---:|---:|---:|---:|
+| 6×4 | 0.610 | habituated 0.90 | 5/57 | 7 | 13 | 18 |
+| 12×8 | **0.660** | habituated 0.97 | **5/57** | **15** | **22** | **27** |
+| 12×8 | | raw 0.97 | 6/57 | 16 | 25 | 29 |
+
+The frame AUC is up from 0.51 (xp15) through 0.57 (boxes) and 0.60 (hard negatives) to 0.66. At the 10% false-alarm limit the gate now finds 15 of 57 fires within 10 minutes and 27 by +40. The decision rule needs 29 within 10 minutes, so it is still not met.
+
 ## Limits
 
 - Two training configurations, not a search. A different loss, a longer schedule, location labels or a larger network might do better.
