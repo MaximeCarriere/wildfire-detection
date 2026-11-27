@@ -1,6 +1,6 @@
 # XP18 — Retrain the gate on lookout-tower footage
 
-> **Axis:** domain &nbsp;·&nbsp; **Asks:** XP17 found the xp15 gate blind on real tower footage (frame AUC ~0.5). Trained on FIgLib's own scenes, with only time labels, can the same 96×96 network see a distant plume? And does giving it the change since the previous minute help? &nbsp;·&nbsp; **Answer:** no, not at this resolution. Two rounds of training (12 and 6 epochs, 1- and 2-channel, change against 1 or 10 minutes earlier, tiles down to 12×8) never got validation AUC off chance (0.45–0.55). Two model-free checks show why: around ignition, a young plume is rarely the largest change in a 96-pixel tile. Seeing a 10–30 km plume needs more pixels on it (a narrower lens, or native-resolution tiles), not a different 96×96 classifier.
+> **Axis:** domain &nbsp;·&nbsp; **Asks:** XP17 found the xp15 gate blind on real tower footage (frame AUC ~0.5). Trained on FIgLib's own scenes, with only time labels, can the same 96×96 network see a distant plume? And does giving it the change since the previous minute help? &nbsp;·&nbsp; **Answer:** not with time labels alone. Two rounds of training (1- and 2-channel, change against 1 or 10 minutes earlier, tiles down to 12×8) never got validation AUC off chance (0.45–0.55), and the training loss never left the "every tile 0.5" value: the model did not even fit its training data. Resolution is not the whole story. Some plumes are plainly visible in the 6×4 tiles the model was given, so the open question is whether the gate can learn smoke when it is told where the smoke is (boxes), which this experiment did not test.
 
 ## Decision rule (written before the run)
 
@@ -95,13 +95,11 @@ Stopped at epoch 6, with the loss settled at 1.11 (the same collapse to "every b
 ## What this means
 
 - **The decision rule fails on its first line.** No model reached validation AUC 0.80, so nothing was scored on test or quantized. The test set is still untouched by any trained model.
-- **The bottleneck is pixels, not the classifier.** At 96 pixels per tile, even at 12×8 (2.7× below native resolution), the plume is smaller than the ordinary changes of light, haze, cloud and foreground in the same tile. SmokeyNet works at about 1.6× below native resolution, with a far larger model and temporal context.
-- **For the camera node this means:**
-  - **optics:** a XIAO watching for 10–30 km plumes needs a narrow lens (≈ 15° or less) aimed at the horizon band, so a plume covers tens of pixels;
-  - **or tiling at native resolution:** the node captures at full resolution and runs the 96×96 gate on many crops of the horizon band, not one shrunken frame. That costs one inference per crop, which is affordable at one frame a minute.
+- **This is a failure of the training signal at least as much as of resolution.** The model-free checks show that a plume is rarely the *largest* change in a tile, so "which tile is new" does not point to the smoke. But some plumes are clearly visible at 6×4 (checked by eye, full-resolution crops against the same crop from the 6×4 tile), and the network did not even fit the training set. Multiple-instance learning from "smoke somewhere in this frame" did not find where to look.
+- **What would settle it:** train on tiles where the smoke's position is known (hand-drawn boxes exist for part of FIgLib and for other HPWREN images), at native resolution as well as at 6×4 and 12×8, and test on held-out fires. If a 96×96 gate separates smoke tiles from sky tiles there, the node can work by cropping its full-resolution frame. SmokeyNet's results (about 1.6× below native resolution, larger model, temporal context) say the information is in the images.
 - XIAO-scale detection of close smoke (D-Fire's domain: the edge of a property, a valley a few kilometres away) is unaffected by this result.
 
 ## Limits
 
-- Two training configurations, not a search. A different loss, a longer schedule or a larger network might do better. The model-free checks suggest that whatever helps will have to come from resolution.
+- Two training configurations, not a search. A different loss, a longer schedule, location labels or a larger network might do better.
 - Time labels only. Hand-drawn boxes exist for part of FIgLib, and they would turn this into a supervised problem at native resolution, which is the natural next experiment.
