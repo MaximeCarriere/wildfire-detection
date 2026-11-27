@@ -1,0 +1,354 @@
+{
+ "made_by": "experiments/xp17_figlib/analyse.py",
+ "raw": "xp18e2_pseudo_scores.json",
+ "start_offset_s": -1680,
+ "excluded": [],
+ "separability": {
+  "1x1": {
+   "auc_max_tile": 0.5273076395849933,
+   "auc_novelty": 0.4985538051716084,
+   "neg_frames": 1572,
+   "pos_frames": 1782
+  },
+  "3x2": {
+   "auc_max_tile": 0.5296740375196695,
+   "auc_novelty": 0.5279710925557537,
+   "neg_frames": 1572,
+   "pos_frames": 1782
+  },
+  "6x4": {
+   "auc_max_tile": 0.6106886292954996,
+   "auc_novelty": 0.5494045332583679,
+   "neg_frames": 1572,
+   "pos_frames": 1782
+  },
+  "12x8": {
+   "auc_max_tile": 0.6728611032576257,
+   "auc_novelty": 0.5592920208386536,
+   "neg_frames": 1572,
+   "pos_frames": 1782
+  }
+ },
+ "results": {
+  "1x1/raw/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.044430135222150675,
+   "sequences_with_false_alarm": 3,
+   "false_alarms_per_hour": 2.6658081133290406,
+   "detected": 4,
+   "detected_10min": 2,
+   "detected_20min": 3,
+   "median_ttd_min": 10.0
+  },
+  "1x1/raw/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.02962009014810045,
+   "sequences_with_false_alarm": 3,
+   "false_alarms_per_hour": 1.777205408886027,
+   "detected": 3,
+   "detected_10min": 1,
+   "detected_20min": 2,
+   "median_ttd_min": 16.0
+  },
+  "1x1/raw/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.025112685125563427,
+   "sequences_with_false_alarm": 2,
+   "false_alarms_per_hour": 1.5067611075338057,
+   "detected": 3,
+   "detected_10min": 1,
+   "detected_20min": 2,
+   "median_ttd_min": 17.0
+  },
+  "1x1/raw/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.013522215067611075,
+   "sequences_with_false_alarm": 2,
+   "false_alarms_per_hour": 0.8113329040566645,
+   "detected": 1,
+   "detected_10min": 1,
+   "detected_20min": 1,
+   "median_ttd_min": 0.0
+  },
+  "1x1/habituated/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0025756600128783,
+   "sequences_with_false_alarm": 2,
+   "false_alarms_per_hour": 0.154539600772698,
+   "detected": 2,
+   "detected_10min": 0,
+   "detected_20min": 1,
+   "median_ttd_min": 20.516666666666666
+  },
+  "1x1/habituated/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0019317450096587251,
+   "sequences_with_false_alarm": 2,
+   "false_alarms_per_hour": 0.11590470057952351,
+   "detected": 2,
+   "detected_10min": 0,
+   "detected_20min": 1,
+   "median_ttd_min": 22.5
+  },
+  "1x1/habituated/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.00128783000643915,
+   "sequences_with_false_alarm": 1,
+   "false_alarms_per_hour": 0.077269800386349,
+   "detected": 2,
+   "detected_10min": 0,
+   "detected_20min": 1,
+   "median_ttd_min": 23.5
+  },
+  "1x1/habituated/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.00128783000643915,
+   "sequences_with_false_alarm": 1,
+   "false_alarms_per_hour": 0.077269800386349,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "3x2/raw/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.000643915003219575,
+   "sequences_with_false_alarm": 1,
+   "false_alarms_per_hour": 0.0386349001931745,
+   "detected": 4,
+   "detected_10min": 2,
+   "detected_20min": 2,
+   "median_ttd_min": 17.15
+  },
+  "3x2/raw/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "3x2/raw/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "3x2/raw/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "3x2/habituated/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.000643915003219575,
+   "sequences_with_false_alarm": 1,
+   "false_alarms_per_hour": 0.0386349001931745,
+   "detected": 2,
+   "detected_10min": 1,
+   "detected_20min": 1,
+   "median_ttd_min": 17.15
+  },
+  "3x2/habituated/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "3x2/habituated/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "3x2/habituated/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 0,
+   "detected_10min": 0,
+   "detected_20min": 0,
+   "median_ttd_min": null
+  },
+  "6x4/raw/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.05988409529942048,
+   "sequences_with_false_alarm": 10,
+   "false_alarms_per_hour": 3.5930457179652286,
+   "detected": 24,
+   "detected_10min": 10,
+   "detected_20min": 20,
+   "median_ttd_min": 11.483333333333334
+  },
+  "6x4/raw/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.01159047005795235,
+   "sequences_with_false_alarm": 5,
+   "false_alarms_per_hour": 0.695428203477141,
+   "detected": 17,
+   "detected_10min": 7,
+   "detected_20min": 13,
+   "median_ttd_min": 12.0
+  },
+  "6x4/raw/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.00643915003219575,
+   "sequences_with_false_alarm": 2,
+   "false_alarms_per_hour": 0.386349001931745,
+   "detected": 12,
+   "detected_10min": 2,
+   "detected_20min": 5,
+   "median_ttd_min": 23.525
+  },
+  "6x4/raw/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 7,
+   "detected_10min": 1,
+   "detected_20min": 2,
+   "median_ttd_min": 28.033333333333335
+  },
+  "6x4/habituated/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.013522215067611075,
+   "sequences_with_false_alarm": 7,
+   "false_alarms_per_hour": 0.8113329040566645,
+   "detected": 22,
+   "detected_10min": 8,
+   "detected_20min": 17,
+   "median_ttd_min": 11.975
+  },
+  "6x4/habituated/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.008370895041854474,
+   "sequences_with_false_alarm": 3,
+   "false_alarms_per_hour": 0.5022537025112684,
+   "detected": 13,
+   "detected_10min": 2,
+   "detected_20min": 8,
+   "median_ttd_min": 14.016666666666667
+  },
+  "6x4/habituated/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0051513200257566,
+   "sequences_with_false_alarm": 2,
+   "false_alarms_per_hour": 0.309079201545396,
+   "detected": 7,
+   "detected_10min": 2,
+   "detected_20min": 4,
+   "median_ttd_min": 14.016666666666667
+  },
+  "6x4/habituated/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0,
+   "sequences_with_false_alarm": 0,
+   "false_alarms_per_hour": 0.0,
+   "detected": 3,
+   "detected_10min": 1,
+   "detected_20min": 1,
+   "median_ttd_min": 28.033333333333335
+  },
+  "12x8/raw/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.12942691564713457,
+   "sequences_with_false_alarm": 18,
+   "false_alarms_per_hour": 7.765614938828074,
+   "detected": 38,
+   "detected_10min": 28,
+   "detected_20min": 33,
+   "median_ttd_min": 6.508333333333333
+  },
+  "12x8/raw/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.051513200257566,
+   "sequences_with_false_alarm": 11,
+   "false_alarms_per_hour": 3.09079201545396,
+   "detected": 32,
+   "detected_10min": 19,
+   "detected_20min": 27,
+   "median_ttd_min": 8.008333333333333
+  },
+  "12x8/raw/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0231809401159047,
+   "sequences_with_false_alarm": 7,
+   "false_alarms_per_hour": 1.390856406954282,
+   "detected": 28,
+   "detected_10min": 13,
+   "detected_20min": 22,
+   "median_ttd_min": 10.958333333333332
+  },
+  "12x8/raw/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0025756600128783,
+   "sequences_with_false_alarm": 1,
+   "false_alarms_per_hour": 0.154539600772698,
+   "detected": 14,
+   "detected_10min": 3,
+   "detected_20min": 7,
+   "median_ttd_min": 22.991666666666667
+  },
+  "12x8/habituated/0.9": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.04571796522858983,
+   "sequences_with_false_alarm": 11,
+   "false_alarms_per_hour": 2.7430779137153896,
+   "detected": 35,
+   "detected_10min": 25,
+   "detected_20min": 30,
+   "median_ttd_min": 7.0
+  },
+  "12x8/habituated/0.97": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.030907920154539602,
+   "sequences_with_false_alarm": 8,
+   "false_alarms_per_hour": 1.8544752092723762,
+   "detected": 25,
+   "detected_10min": 16,
+   "detected_20min": 20,
+   "median_ttd_min": 8.0
+  },
+  "12x8/habituated/0.99": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.013522215067611075,
+   "sequences_with_false_alarm": 5,
+   "false_alarms_per_hour": 0.8113329040566645,
+   "detected": 24,
+   "detected_10min": 13,
+   "detected_20min": 20,
+   "median_ttd_min": 9.5
+  },
+  "12x8/habituated/0.999": {
+   "sequences": 57,
+   "false_alarm_rate_per_frame": 0.0025756600128783,
+   "sequences_with_false_alarm": 1,
+   "false_alarms_per_hour": 0.154539600772698,
+   "detected": 11,
+   "detected_10min": 3,
+   "detected_20min": 6,
+   "median_ttd_min": 16.0
+  }
+ }
+}

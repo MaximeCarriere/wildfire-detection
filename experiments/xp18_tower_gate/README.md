@@ -206,6 +206,8 @@ Its crops from +5 min on become positives. The hardest smoke-free tiles of the s
 
 The frame AUC is up from 0.51 (xp15) through 0.57 (boxes) and 0.60 (hard negatives) to 0.66. At the 10% false-alarm limit the gate now finds 15 of 57 fires within 10 minutes and 27 by +40. The decision rule needs 29 within 10 minutes, so it is still not met.
 
+**Four more rounds**, starting from XP18e (`--init xp18e_pseudo.pt --rounds 4`), raise validation AUC at 12×8 to 0.677 (round 3). On test that becomes AUC 0.673, but at the 5-false-alarm-fire limit it finds 13 fires within 10 minutes (habituated 0.99), against XP18e's 15. A higher AUC with no gain where the threshold sits, so XP18e stays the model carried forward (`results/raw/xp18e2_pseudo.json`).
+
 ### XP18e in int8: what the XIAO would run
 
 `export.py` builds the int8 model, calibrating on tiles of 30 training fires, then scores all 59 test fires in int8:
