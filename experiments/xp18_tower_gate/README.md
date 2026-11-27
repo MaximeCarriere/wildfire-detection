@@ -99,6 +99,35 @@ Stopped at epoch 6, with the loss settled at 1.11 (the same collapse to "every b
 - **What would settle it:** train on tiles where the smoke's position is known (hand-drawn boxes exist for part of FIgLib and for other HPWREN images), at native resolution as well as at 6×4 and 12×8, and test on held-out fires. If a 96×96 gate separates smoke tiles from sky tiles there, the node can work by cropping its full-resolution frame. SmokeyNet's results (about 1.6× below native resolution, larger model, temporal context) say the information is in the images.
 - XIAO-scale detection of close smoke (D-Fire's domain: the edge of a property, a valley a few kilometres away) is unaffected by this result.
 
+## XP18b: told where the smoke is — better, still not usable
+
+To separate "the label is too weak" from "the pixels are too few", the gate was trained with boxes. The data is AI For Mankind's HPWREN smoke set v1.0: 744 HPWREN frames at 640×480 with hand-drawn smoke boxes (CC BY-NC-SA 4.0; credit AI For Mankind and HPWREN).
+- At 640 px wide, a 96×96 crop covers about the field of view of a 6×4 tile.
+- Positives are crops around box centres; negatives are crops that touch no box, plus pre-ignition FIgLib tiles from the training split.
+- Fine-tuned from xp15 for 12 epochs (`box_train.py`).
+
+**Held-out crops:** AUC 0.991. This is optimistic: the set's file names do not say which fire a frame shows, so frames of one fire can sit on both sides of the 80/20 split.
+
+**XP17's test fires** (float32, unchanged protocol). The set dates from October 2019, so only the test fires from 2020 on are certainly not in it.
+
+| scale | frame AUC, all 59 | frame AUC, 32 fires from 2020 on | xp15 (XP17) |
+|---|---:|---:|---:|
+| 1×1 | 0.498 | 0.477 | 0.471 |
+| 3×2 | 0.510 | 0.503 | 0.483 |
+| 6×4 | 0.571 | 0.586 | 0.514 |
+| 12×8 | 0.574 | 0.566 | 0.513 |
+
+| scale, rule, threshold | false-alarm fires before ignition | found ≤ 10 min | found ≤ 20 min |
+|---|---:|---:|---:|
+| 6×4 habituated 0.97 | 10/57 | 7 | 12 |
+| 6×4 habituated 0.999 | 5/57 | 2 | 2 |
+| 12×8 habituated 0.97 | 17/57 | 23 | 29 |
+| 12×8 habituated 0.999 | 11/57 | 13 | 19 |
+
+- **Location labels help, but not enough.** Frame AUC moves from 0.51 to 0.57–0.59 at 6×4 and 12×8, and that holds on the post-2019 fires. On crops the gate tells smoke from sky almost perfectly. On whole scenes it does not, because across 24–96 tiles of sky, haze and ridge some tile always looks more like smoke than a young plume does.
+- **Neither rule of the decision is met:** no AUC reaches 0.80, and no threshold keeps false alarms to 10% of fires while finding half of them within 10 minutes.
+- **The next test is native resolution with boxes.** The v1.0 frames are already shrunk to 640×480, so they cannot say whether full-resolution crops (what a XIAO gets at about 24 px per degree) would work. That needs boxes on full-resolution frames.
+
 ## Limits
 
 - Two training configurations, not a search. A different loss, a longer schedule, location labels or a larger network might do better.
