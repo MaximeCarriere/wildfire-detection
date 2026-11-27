@@ -104,7 +104,7 @@ proxy gets revisited, with a `PROTOCOL_VERSION` bump, because it would change nu
 
 ## Licensing
 
-D-Fire is distributed from the authors' repository for research use; cite the 2022 paper
+D-Fire is released under CC0 1.0 by its authors (<https://github.com/gaiasd/DFireDataset>); cite the 2022 paper
 in any publication. Check the repository's LICENSE before republishing images or derived
 weights. Trained weights in this repo are derived works of an AGPL-3.0 codebase
 (Ultralytics); see the licence note in the top-level README.
@@ -113,7 +113,12 @@ weights. Trained weights in this repo are derived works of an AGPL-3.0 codebase
 
 60 sequences of the HPWREN Fire Ignition images Library (UC San Diego,
 <https://hpwren.ucsd.edu/FIgLib/>, provided as-is), one frame a minute from 40 min
-before to 40 min after the first visible plume. Fetched 2026-11-23 from
+before to 40 min after the first visible plume. Licence CC BY-NC 4.0, © The Regents of the
+University of California; data courtesy of HPWREN, University of California San Diego
+(<https://www.hpwren.ucsd.edu/>). Cite A. Dewangan et al., "FIgLib & SmokeyNet: Dataset and
+Deep Learning Model for Real-Time Wildland Fire Smoke Detection", *Remote Sensing* 14(4):1007,
+2022. HPWREN data are not intended to be used as a decision-making tool, or as a replacement
+for such tools. Fetched 2026-11-23 from
 `https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/Tar/`.
 
 ```
