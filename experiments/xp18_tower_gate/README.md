@@ -128,6 +128,24 @@ To separate "the label is too weak" from "the pixels are too few", the gate was 
 - **Neither rule of the decision is met:** no AUC reaches 0.80, and no threshold keeps false alarms to 10% of fires while finding half of them within 10 minutes.
 - **The next test is native resolution with boxes.** The v1.0 frames are already shrunk to 640×480, so they cannot say whether full-resolution crops (what a XIAO gets at about 24 px per degree) would work. That needs boxes on full-resolution frames.
 
+## XP18c: how much detail does the gate need?
+
+`res_sweep.py` shrinks the boxed frames step by step and fine-tunes and scores the gate at each size. It uses 5-fold cross-validation over **scenes**: the 744 frames fall into 22 scenes (grouped by a 16×12 thumbnail, so the same camera and view stay together), and each fold tests on scenes it never trained on. It scores single 96×96 crops (smoke vs no smoke), not whole scenes.
+
+| frame width | crop AUC, mean (fold range) | recall at 5% false positives, mean (fold range) |
+|---:|---:|---:|
+| 640 px | 0.946 (0.90–0.97) | 0.72 (0.45–0.85) |
+| 480 px | 0.943 (0.90–0.96) | 0.69 (0.53–0.80) |
+| 320 px | 0.876 (0.76–0.95) | 0.45 (0.15–0.72) |
+| 240 px | 0.756 (0.65–0.87) | 0.29 (0.11–0.51) |
+| 160 px | 0.638 (0.47–0.87) | 0.24 (0.05–0.45) |
+| 128 px | 0.42 (one fold) | 0.09 (one fold) |
+
+At 128 px wide (96 px tall) most folds had no crop free of smoke boxes to test against, so only one held-out split is reported.
+
+- **The gate recognises a plume down to about half of 640 px; below about 240 px it fails.** On the same camera, that is the difference between a 6×4 tile (above the cliff) and a 1×1 or 3×2 frame (below it). This matches XP17 and XP18b, where 1×1 and 3×2 never left chance.
+- So at 6×4 and 12×8, recognising smoke is not what limits the whole-scene result. What limits it is false positives: a scene has 24–96 tiles of sky, haze and ridge, and one of them is enough.
+
 ## Limits
 
 - Two training configurations, not a search. A different loss, a longer schedule, location labels or a larger network might do better.
